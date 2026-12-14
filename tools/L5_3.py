@@ -1,0 +1,112 @@
+"""Lesson 5-3 Write Algebraic Expressions. Book pp. 277–286."""
+G, R, B, T_, D_ = "2E7D32", "C62828", "1E6FB8", "A55F34", "8A4E2B"
+
+DECK = {
+    "id": "5-3", "title": "Write Algebraic Expressions", "module": 5, "pages": "277–286",
+    "ican": ("write an algebraic expression from words, using a variable for the unknown.",
+             ["Name the terms, coefficients and constants.", "Match words to + − × ÷.", "Write one-step and two-step expressions."], 277),
+    "words": [("Variable", "المتغير", "A letter that stands for a number, like x."),
+              ("Algebraic expression", "عبارة جبرية", "Variables, numbers and operations, like 3x + 2."),
+              ("Term", "الحد", "A part of the expression between + and − signs."),
+              ("Coefficient", "المعامل", "The number in front of a variable. In 6n, it is 6."),
+              ("Constant", "الثابت", "A term with no variable, like 4."),
+              ("Like terms", "الحدود المتشابهة", "Terms with the same variable: 6n and 2n.")], "wpage": 277,
+    "slides": [
+        {"type": "learn", "title": "Variables", "page": 277, "sub": "A variable is a letter that stands for an unknown number.",
+         "note": "Learn: Structure of Algebraic Expressions, p. 277.",
+         "cards": [("Words", ["a number plus 2", "", "5 times x", "", "5 times x divided by 3"], D_),
+                   ("Expression", [("n + 2", G), "", ("5x", G), "", ("5x ÷ 3", G)], G),
+                   ("Remember", ["5x means 5 × x.", "We do not use × with x.", "", "5x ÷ 3 can be", "written 5x/3."], T_)], "bsize": 24},
+        {"type": "example", "title": "Example 1 · Parts of an Expression", "page": 279, "prompt": "Name the parts of 6n + 7n + 4 + 2n.",
+         "note": "Example 1, p. 279.",
+         "work": ["6n + 7n + 4 + 2n", "", ("terms: 6n, 7n, 4, 2n", D_), ("like terms: 6n, 7n, 2n", B), ("coefficients: 6, 7, 2", R), ("constant: 4", G)], "wsize": 24,
+         "steps": ["Terms are split by + and −.", "Like terms have the same variable.", "Coefficient: the number in front of n."], "answer": ["coefficients 6, 7, 2", "constant 4"], "asize": 26},
+        {"type": "learn", "title": "Words for Operations", "page": 280, "sub": "Look for these words in the problem.", "note": "Learn: Write One-Step Algebraic Expressions, p. 280.",
+         "cards": [("Add  +", ["more than", "increased by", "the sum of", "plus"], G), ("Subtract  −", ["less than", "fewer than", "decreased by", "minus"], R),
+                   ("Multiply  ×", ["times", "the product of", "twice (× 2)"], B), ("Divide  ÷", ["divided by", "the quotient of", "one-third of (÷ 3)"], T_)], "bsize": 22, "hsize": 24},
+        {"type": "example", "title": "Examples 2 and 3 · One Step", "page": 281, "prompt": "Write an expression for each phrase. Define the variable first.",
+         "note": "Examples 2 and 3, pp. 281–282.",
+         "work": ["ten dollars more than", "Anthony earned", ("d + 10", G), "", "four and one-half times", "the number of gallons", ("4.5g", G)], "wsize": 24,
+         "steps": ["Let d = dollars Anthony earned.", "\"more than\" means +.", "Let g = number of gallons. \"times\" means ×."], "answer": ["d + 10", "4.5g"], "asize": 30},
+        {"type": "example", "title": "Example 4 · Two Steps", "page": 283, "prompt": "Write an expression for: five less than three times the number of points.",
+         "note": "Example 4, p. 283: 3p − 5.",
+         "work": ["Let p = number of points.", "", "three times the points", ("3p", B), "five less than that", ("3p − 5", G)], "wsize": 26,
+         "steps": ["\"three times the points\" = 3p", "\"five less than\" = subtract 5", "5 − 3p is NOT correct!"], "answer": "3p − 5"},
+        {"type": "example", "title": "Example 5 · Rectangle", "page": 284, "prompt": "A rectangle's length is twice its width. Write an expression for the perimeter.",
+         "note": "Example 5, p. 284.",
+         "work": ["Let w = width.", "length = 2w", "", "perimeter = all 4 sides", ("w + w + 2w + 2w", G)], "wsize": 26,
+         "steps": ["Define the variable: w = width.", "\"twice\" means × 2: length = 2w.", "Add all four sides."], "answer": "w + w + 2w + 2w"},
+    ],
+    "keynotes": [("Variable:", " a letter for an unknown number.", D_), ("Term:", " a part between + and − signs.", B),
+                 ("Coefficient:", " the number in front of the variable.", R), ("Constant:", " a term with no variable.", G),
+                 ("Words:", " define the variable, find the operations, then write.", T_)], "kpage": 277,
+    "check": {"page": 282, "note": "Checks, pp. 279–283.",
+              "qs": ["Name the coefficients and constants in 3x + 2 + 10 + 4x.", "Write: two more than three times a number."],
+              "ans": [("Coefficients: 3 and 4. Constants: 2 and 10.", "3, 4  |  2, 10"), ("Let n = the number. Three times: 3n. Two more: + 2.", "3n + 2")]},
+}
+
+SCENES = [
+    ("title", [("Hey everyone! Welcome back!", "Hey everyone! Welcome back!", "wave", 1.08),
+               ("Today is lesson five three. Write algebraic expressions. Let's go!", "Today: Lesson 5-3. Write Algebraic Expressions. Let's go!", None, 1.04)]),
+    ("vars", [("A variable is a letter that stands for a number we don't know.", "A variable is a letter for a number we don't know.", None, 1.0),
+              ("A number plus two, is n plus two.", "\"a number plus 2\" is n + 2.", "l1", 1.0),
+              ("Five times x, is five x. We don't write a times sign.", "\"5 times x\" is 5x. No × sign.", "l2", 1.0)]),
+    ("parts", [("Example one. Look at six n, plus seven n, plus four, plus two n.", "Example 1. Look at 6n + 7n + 4 + 2n.", None, 1.0),
+               ("The terms are six n, seven n, four, and two n.", "Terms: 6n, 7n, 4, 2n.", "l1", 1.0),
+               ("The coefficients are the numbers in front of n. Six, seven, and two.", "Coefficients: 6, 7, 2.", "l2", 1.0),
+               ("Four has no variable. It's the constant!", "4 has no variable. It's the constant!", "ans", 1.0)]),
+    ("two", [("Example four. Five less than three times the number of points.", "Example 4. Five less than three times the number of points.", None, 1.0),
+             ("Let p be the number of points. Three times p, is three p.", "Let p = points. Three times p is 3p.", "l1", 1.0),
+             ("Five less than that, means take away five.", "\"Five less than\" means − 5.", "l2", 1.0),
+             ("So, it's three p, minus five. Not five minus three p!", "So, 3p − 5. Not 5 − 3p!", "ans", 1.0)]),
+    ("turn", [("Okay, your turn! Write two more than three times a number.", "Your turn! Write: two more than three times a number.", None, 1.02),
+              ("Pause the video, and think!", "Pause the video and think!", "countdown", 1.0)]),
+    ("answer", [("Is it two n, plus three? Nope! The three goes with n.", "Is it 2n + 3? No! The 3 goes with n.", "wrong", 1.02),
+                ("The answer is three n, plus two!", "It's 3n + 2!", "right", 1.02)]),
+    ("outro", [("Amazing work, everyone!", "Amazing work, everyone!", "cheer", 1.06),
+               ("Now, go try the quizzes. See you next time!", "Now try the quizzes. See you next time!", "wave", 1.04)]),
+]
+TAG = "Lesson 5-3 · Write Algebraic Expressions"
+TITLE = ("Module 5 · Lesson 5-3", "Write Algebraic Expressions")
+TURN = {"q1": "Two more than three times a number", "q2": "", "opts": [("A", "2n + 3"), ("B", "3n + 2"), ("C", "5n")], "wrong": "A", "right": "B", "note": "three times: 3n, two more: + 2"}
+
+from vwork import *
+WORK = {
+    "vars": {"head": "Variables", "prob": [], "y0": 250, "gap": 70,
+             "lines": [("l1", "a number plus 2", "dark", 36), ("l1", "n + 2", "green", 48), ("l2", "5 times x", "dark", 36), ("l2", "5x", "green", 48)]},
+    "parts": {"head": "Example 1 · Parts", "prob": "6n + 7n + 4 + 2n", "psize": 46, "gap": 62,
+              "lines": [("l1", "terms: 6n, 7n, 4, 2n", "ink", 34), ("l2", "coefficients: 6, 7, 2", "red", 34)], "ans": ("ans", "constant: 4"), "asize": 42},
+    "two": {"head": "Example 4 · Two Steps", "prob": ["five less than three times", "the number of points"], "psize": 34, "gap": 62,
+            "lines": [("l1", "three times p  =  3p", "blue", 38), ("l2", "five less than  =  − 5", "red", 38)], "ans": ("ans", "3p − 5"), "asize": 52},
+}
+SCENE_FN = make(WORK)
+
+DATA = {
+    "ican": "I can write an algebraic expression from words, using a variable for the unknown number.",
+    "words": [["Variable", "المتغير", "A letter that stands for a number, like x."],
+              ["Algebraic expression", "عبارة جبرية", "Variables, numbers and operations, like 3x + 2."],
+              ["Term", "الحد", "A part of the expression between + and − signs."],
+              ["Coefficient", "المعامل", "The number in front of a variable. In 6n, it is 6."],
+              ["Constant", "الثابت", "A term with no variable, like 4."],
+              ["Like terms", "الحدود المتشابهة", "Terms with the same variable: 6n and 2n."]],
+    "notes": ["Variable: a letter for an unknown number. 5x means 5 × x.", "Terms are split by + and −. Coefficient: the number in front of the variable. Constant: a term with no variable.",
+              "+ more than, increased by, sum. − less than, fewer, decreased by. × times, product, twice. ÷ divided by, quotient, one-third of.",
+              "\"five less than 3p\" is 3p − 5, not 5 − 3p."],
+    "quizzes": [
+        [{"q": "What is the constant in 6n + 7n + 4 + 2n?", "o": ["6", "4", "2", "n"], "a": 1, "why": "A constant has no variable. The constant is 4.", "p": 279, "ex": [5, "Example 1 · p. 279"], "t": "parts"},
+         {"q": "Which are like terms in 3x + 2 + 10 + 4x?", "o": ["3x and 4x", "2 and 3x", "10 and 4x", "3x and 10"], "a": 0, "why": "Like terms have the same variable: 3x and 4x.", "p": 279, "ex": [5, "Example 1 · p. 279"], "t": "parts"},
+         {"q": "Let d be the dollars Anthony earned. Write: ten dollars more than Anthony earned.", "o": ["10d", "d − 10", "d + 10", "10 − d"], "a": 2, "why": "\"more than\" means add: d + 10.", "p": 281, "ex": [7, "Examples 2 and 3 · p. 281"], "t": "vars"},
+         {"q": "Let p be the original price. Write: twelve dollars less than the original price.", "o": ["12 − p", "p − 12", "12p", "p + 12"], "a": 1, "why": "\"less than the price\" means subtract 12 from p: p − 12.", "p": 281, "ex": [7, "Examples 2 and 3 · p. 281"], "t": "two"},
+         {"q": "Let p be the number of points. Write: five less than three times the number of points.", "o": ["3p − 5", "5 − 3p", "3(p − 5)", "5p − 3"], "a": 0, "why": "Three times the points is 3p. Five less than that: 3p − 5.", "p": 283, "ex": [8, "Example 4 · p. 283"], "t": "two"}],
+        [{"q": "What are the coefficients in 4e + 7e + 5 + 2e?", "o": ["4, 7 and 2", "4, 7, 5 and 2", "5", "e"], "a": 0, "why": "Coefficients are the numbers in front of e: 4, 7 and 2. 5 is the constant.", "p": 285, "ex": [5, "Example 1 · p. 279"], "t": "parts"},
+         {"q": "Let p be the pancakes Hector ate. Write: three more pancakes than Hector ate.", "o": ["3p", "p + 3", "p − 3", "3 − p"], "a": 1, "why": "\"more than\" means add: p + 3.", "p": 285, "ex": [7, "Examples 2 and 3 · p. 281"], "t": "vars"},
+         {"q": "Let y be the number of yards. Write: one-third the number of yards.", "o": ["3y", "y − 3", "y ÷ 3", "y + 1/3"], "a": 2, "why": "One-third of y means divide by 3: y ÷ 3 (or y/3).", "p": 285, "ex": [6, "Words for Operations · p. 280"], "t": "vars"},
+         {"q": "Let a be Lynn's age. Write: four less than seven times Lynn's age.", "o": ["4 − 7a", "7a − 4", "7(a − 4)", "4a − 7"], "a": 1, "why": "Seven times her age is 7a. Four less than that: 7a − 4.", "p": 285, "ex": [8, "Example 4 · p. 283"], "t": "two"},
+         {"q": "Test Practice: Nate scored 5 more than twice the points Jake scored, p. Which expression shows Nate's points?", "o": ["5p + 2", "2(p + 5)", "p + 7", "2p + 5"], "a": 3, "why": "Twice Jake's points is 2p. Five more: 2p + 5.", "p": 286, "ex": [8, "Example 4 · p. 283"], "t": "two"}],
+        [{"q": "A plumber charges $50 to visit plus $40 for every hour, h. Which expression shows the total cost?", "o": ["90h", "40 + 50h", "50 + 40h", "50h + 40h"], "a": 2, "why": "$50 one time, plus $40 for each hour: 50 + 40h.", "p": 285, "ex": [8, "Example 4 · p. 283"], "t": "two"},
+         {"q": "A gym charges a $35 yearly fee plus $20 per class, c. Which expression shows the total cost?", "o": ["35 + 20c", "55c", "20 + 35c", "35c + 20"], "a": 0, "why": "$35 one time, plus $20 for each class: 35 + 20c.", "p": 285, "ex": [8, "Example 4 · p. 283"], "t": "two"},
+         {"q": "A rectangle's length is half its width, w. Which expression shows the perimeter?", "o": ["w + w + 2w + 2w", "w + w + 0.5w + 0.5w", "w + 0.5w", "2 + w + w"], "a": 1, "why": "Length = half of w = 0.5w. Add all four sides: w + w + 0.5w + 0.5w.", "p": 285, "ex": [9, "Example 5 · p. 284"], "t": "two"},
+         {"q": "A triangle has two sides of length s. The third side is 1.5 times as long. Which expression shows the perimeter?", "o": ["s + s + 1.5s", "s + 1.5s", "1.5 + s + s", "3s × 1.5"], "a": 0, "why": "Two sides are s. The third is 1.5s. Add the three sides: s + s + 1.5s.", "p": 285, "ex": [9, "Example 5 · p. 284"], "t": "two"},
+         {"q": "Why is 5 − 3p NOT correct for \"five less than three times p\"?", "o": ["We must take 5 away from 3p, so it is 3p − 5", "It should be 3p + 5", "It should be 5p − 3", "5 − 3p is correct"], "a": 0, "why": "\"Five less than 3p\" starts with 3p and takes away 5: 3p − 5.", "p": 283, "ex": [8, "Example 4 · p. 283"], "t": "two"}],
+    ],
+}

@@ -4,7 +4,7 @@ Usage in a lesson script:
     setup("4-2", "Opposites and Absolute Value", module=4, pages="199–204")
     cover(); ican(text, criteria, page); words([...], page); ... ; finish()
 """
-import os, sys, subprocess, glob
+import os, sys, subprocess, glob, re
 sys.path.insert(0, os.path.dirname(__file__))
 import cairocffi as cairo
 import draw as D
@@ -23,6 +23,7 @@ BOOK = "Reveal Math Course 1"
 CENTER, LEFT = PP_ALIGN.CENTER, PP_ALIGN.LEFT
 MID = MSO_ANCHOR.MIDDLE
 
+SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 prs = None; BLANK = None; L = {}; OUT = IMG = ""; NOTES = {}
 
 
@@ -63,10 +64,14 @@ def tx(sl, x, y, w, h, runs, size=24, color=INK, bold=False, align=LEFT, anchor=
         para = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         para.alignment = align; para.line_spacing = space
         parts = p if isinstance(p, list) else [(p, {})]
-        for t, o in parts:
-            r = para.add_run(); r.text = t
-            f = r.font; f.name = o.get("font", font); f.size = Pt(o.get("size", size))
-            f.bold = o.get("bold", bold); f.color.rgb = rgb(o.get("color", color))
+        for t0, o in parts:
+            t0 = re.sub("[⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "^" + m.group(0).translate(SUP), t0)
+            for k, t in enumerate(re.split(r"\^(\d+)", t0)):  # "7^5" -> 7 with superscript 5
+                if not t: continue
+                r = para.add_run(); r.text = t
+                f = r.font; f.name = o.get("font", font); f.size = Pt(o.get("size", size))
+                f.bold = o.get("bold", bold); f.color.rgb = rgb(o.get("color", color))
+                if k % 2: r.font._element.set("baseline", "30000")
     return tb
 
 
@@ -80,7 +85,7 @@ def frame(title, page=None, sub=None, note=None):
     foot = f"Grade 6 Math · Lesson {L['id']} {L['title']}"
     if page: foot += f"  ·  {BOOK}, p. {page}"
     tx(sl, 0.45, 7.02, 12.4, 0.4, foot, 13, GREY)
-    if sub: tx(sl, 0.45, 1.5, 12.4, 0.6, sub, 22, DARK, True)
+    if sub: tx(sl, 0.45, 1.42 if len(sub) > 80 else 1.5, 12.4, 0.7, sub, 22 if len(sub) <= 80 else 17, DARK, True, space=0.95)
     if note: NOTES[len(prs.slides)] = note
     return sl
 
