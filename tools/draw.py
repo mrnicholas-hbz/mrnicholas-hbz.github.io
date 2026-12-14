@@ -88,3 +88,41 @@ def png_number_line(path, lo, hi, dots=(), w=1600, h=230, label_size=34, every=1
     c = cairo.Context(s)
     number_line(c, 20, w - 20, 80, lo, hi, dots, label_size=label_size, every=every)
     s.write_to_png(path)
+
+
+def coord_plane(ctx, cx, cy, unit, lo=-5, hi=5, points=(), quad_labels=False, label_size=20, grid_alpha=1.0, quad_alpha=1.0):
+    """Coordinate plane centred at (cx, cy); unit = pixels per 1. points: (x, y, label, color[, alpha]).
+    Returns (px, py) converters."""
+    px = lambda x: cx + x * unit
+    py = lambda y: cy - y * unit
+    ctx.set_source_rgba(0.85, 0.78, 0.70, grid_alpha); ctx.set_line_width(1.5)
+    for n in range(lo, hi + 1):
+        ctx.move_to(px(n), py(lo)); ctx.line_to(px(n), py(hi)); ctx.stroke()
+        ctx.move_to(px(lo), py(n)); ctx.line_to(px(hi), py(n)); ctx.stroke()
+    if quad_labels and quad_alpha > 0:
+        for name, qx, qy in (("II", -1, 1), ("I", 1, 1), ("III", -1, -1), ("IV", 1, -1)):
+            ctx.set_source_rgba(*TERRA, 0.18 * quad_alpha)
+            ctx.rectangle(px(0) if qx > 0 else px(lo), py(hi) if qy > 0 else py(0), (hi if qx > 0 else -lo) * unit, (hi if qy > 0 else -lo) * unit); ctx.fill()
+            text(ctx, "Quadrant " + name, px(qx * (hi - lo) / 4), py(qy * (hi - lo) * 0.43) + 10, label_size + 8, DARK)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(3.5)
+    ctx.move_to(px(lo) - 14, py(0)); ctx.line_to(px(hi) + 14, py(0)); ctx.stroke()
+    ctx.move_to(px(0), py(lo) + 14); ctx.line_to(px(0), py(hi) - 14); ctx.stroke()
+    for (ax, ay, dx, dy) in ((px(hi) + 24, py(0), -1, 0), (px(lo) - 24, py(0), 1, 0), (px(0), py(hi) - 24, 0, 1), (px(0), py(lo) + 24, 0, -1)):
+        ctx.move_to(ax, ay)
+        if dx: ctx.line_to(ax + dx * 14, ay - 8); ctx.line_to(ax + dx * 14, ay + 8)
+        else: ctx.line_to(ax - 8, ay + dy * 14); ctx.line_to(ax + 8, ay + dy * 14)
+        ctx.close_path(); ctx.fill()
+    text(ctx, "x", px(hi) + 34, py(0) + 8, label_size + 4, INK, anchor="l")
+    text(ctx, "y", px(0) + 10, py(hi) - 22, label_size + 4, INK, anchor="l")
+    for n in range(lo, hi + 1):
+        if n == 0: continue
+        text(ctx, str(n).replace("-", "−"), px(n), py(0) + label_size + 8, label_size, GREY, bold=False)
+        text(ctx, str(n).replace("-", "−"), px(0) - 10, py(n) + label_size * 0.35, label_size, GREY, bold=False, anchor="r")
+    text(ctx, "0", px(0) - 10, py(0) + label_size + 6, label_size, GREY, bold=False, anchor="r")
+    for p in points:
+        x, y, lab, colr = p[:4]; a = p[4] if len(p) > 4 else 1
+        if a <= 0: continue
+        ctx.set_source_rgba(*colr, min(1, a)); ctx.new_sub_path(); ctx.arc(px(x), py(y), 9 + 3 * min(1, a), 0, 6.2832); ctx.fill()
+        side = p[5] if len(p) > 5 else "r"
+        if lab: text(ctx, lab, px(x) + (14 if side == "r" else -14), py(y) - 12, label_size + 6, colr, anchor="l" if side == "r" else "r")
+    return px, py

@@ -48,13 +48,13 @@ const LESSONS = [
     ],
     quizzes: [
       [ /* Starter — the book's worked examples and Checks */
-        { q: "Which number is neither positive nor negative?", o: ["−1", "0", "1", "10"], a: 1,
+        { q: "Which number is neither positive nor negative?", o: ["0", "−1", "1", "10"], a: 0,
           why: "Zero is not less than 0 and not greater than 0. So it is neither.", p: 193, ex: EX41.big, t: T41.big },
         { q: "A football team has a 10-yard loss in one play. Which integer shows this?", o: ["10", "−10", "0", "−1"], a: 1,
           why: "Loss means negative. So the integer is −10.", p: 194, ex: EX41.ex1, t: T41.football },
-        { q: "In the football example, what does 0 mean?", o: ["The team lost 10 yards", "No yards gained and no yards lost", "The team won", "10 yards gained"], a: 1,
+        { q: "In the football example, what does 0 mean?", o: ["The team lost 10 yards", "The team won", "10 yards gained", "No yards gained and no yards lost"], a: 3,
           why: "0 is the middle: no yards gained and no yards lost.", p: 194, ex: EX41.ex1, t: T41.football },
-        { q: "Death Valley is 282 feet below sea level. Which integer shows this?", o: ["282", "−282", "0", "−28"], a: 1,
+        { q: "Death Valley is 282 feet below sea level. Which integer shows this?", o: ["282", "−28", "0", "−282"], a: 3,
           why: "Below sea level means negative. So the integer is −282.", p: 195, ex: EX41.dv, t: T41.valley },
         { q: "Which number line shows the set {−4, 2, −1}?", o: [{ fig: [-5, 5, [4, -2, 1]] }, { fig: [-5, 5, [-4, 2, -1]] }, { fig: [-5, 5, [-4, -2, -1]] }, { fig: [-5, 5, [-3, 2, 0]] }], a: 1,
           why: "Look for dots at −4 and −1 (left of 0) and at 2 (right of 0).", p: 196, ex: EX41.ex2, t: T41.graph }
@@ -262,6 +262,92 @@ const LESSONS = [
       ]
     ]
   },
-  { id: "4-6", module: 4, week: 3, title: "Graph Reflections of Points", pages: "237–244", published: false },
-  { id: "4-7", module: 4, week: 3, title: "Absolute Value and Distance", pages: "245–254", published: false }
+  {
+    id: "4-6", module: 4, week: 3, title: "Graph Reflections of Points", pages: "237–244", published: true,
+    ican: "I can reflect a point across the x-axis or the y-axis.",
+    video: "assets/4-6/video.mp4", poster: "assets/4-6/poster.jpg",
+    slides: Array.from({ length: 12 }, (_, i) => `assets/4-6/slides/s-${String(i + 1).padStart(2, "0")}.jpg`),
+    pdf: "assets/4-6/Lesson_4-6_Graph_Reflections_of_Points_Slides.pdf",
+    words: [
+      ["Reflection", "الانعكاس", "A mirror image. You flip a point across a line."],
+      ["x-axis", "المحور السيني", "The horizontal number line."],
+      ["y-axis", "المحور الصادي", "The vertical number line."],
+      ["Opposites", "الأعداد المتعاكسة", "Same distance from 0, different sides: 4 and −4."],
+      ["Prime ( ' )", "شرطة", "A' means \"the new A\" after the reflection."]
+    ],
+    notes: [
+      "Reflection: a mirror image across a line.",
+      "Across the x-axis: (x, y) becomes (x, −y). y changes sign.",
+      "Across the y-axis: (x, y) becomes (−x, y). x changes sign.",
+      "Which axis? If x changed sign, the mirror is the y-axis. If y changed sign, the mirror is the x-axis.",
+      "Two reflections: do them one at a time, in order."
+    ],
+    quizzes: [
+      [
+        { q: "Reflect A(−3 1/2, 2) across the x-axis.", o: ["(3 1/2, 2)", "(−3 1/2, −2)", "(3 1/2, −2)", "(2, −3 1/2)"], a: 1, why: "Across the x-axis, x stays the same and y changes sign: (−3 1/2, −2).", p: 238, ex: [6, "Example 1 · p. 238"], t: 22.8 },
+        { q: "Reflect Q(1 1/2, 2 1/4) across the x-axis.", o: ["(1 1/2, −2 1/4)", "(−1 1/2, 2 1/4)", "(−1 1/2, −2 1/4)"], a: 0, why: "x stays 1 1/2. y changes sign: −2 1/4.", p: 238, ex: [6, "Example 1 · p. 238"], t: 22.8 },
+        { q: "A fence post is at S(−2, 2). Where is the post that reflects S across the y-axis?", o: ["(−2, −2)", "(2, −2)", "(2, 2)"], a: 2, why: "Across the y-axis, x changes sign and y stays the same: (2, 2).", p: 239, ex: [7, "Example 2 · p. 239"], t: 39.0 },
+        { q: "A corner post is at (10.2, −5.3). Reflect it across the y-axis.", o: ["(−10.2, −5.3)", "(10.2, 5.3)", "(−10.2, 5.3)"], a: 0, why: "x changes sign: −10.2. y stays −5.3.", p: 239, ex: [7, "Example 2 · p. 239"], t: 39.0 },
+        { q: "M(−2 1/3, −1) is reflected to M'(2 1/3, −1). Which axis is the mirror?", o: ["The x-axis", "The y-axis"], a: 1, why: "x changed sign and y stayed the same, so the mirror is the y-axis.", p: 240, ex: [8, "Example 3 · p. 240"], t: 52.4 }
+      ],
+      [
+        { q: "Reflect B(1 1/4, −1/2) across the x-axis.", o: ["(−1 1/4, −1/2)", "(1 1/4, 1/2)", "(−1 1/4, 1/2)", "(1/2, 1 1/4)"], a: 1, why: "x stays 1 1/4. y changes sign: −1/2 becomes 1/2.", p: 243, ex: [6, "Example 1 · p. 238"], t: 22.8 },
+        { q: "Aika puts a garden post at (3.5, 3.5). Reflect it across the y-axis.", o: ["(3.5, −3.5)", "(−3.5, −3.5)", "(−3.5, 3.5)"], a: 2, why: "Across the y-axis, x changes sign: (−3.5, 3.5).", p: 243, ex: [7, "Example 2 · p. 239"], t: 39.0 },
+        { q: "C(4, −2) is reflected to C'(−4, −2). Which axis is the mirror?", o: ["The x-axis", "The y-axis"], a: 1, why: "x changed sign (4 to −4). y stayed −2. So the mirror is the y-axis.", p: 243, ex: [8, "Example 3 · p. 240"], t: 52.4 },
+        { q: "B(−5 1/4, 3 1/2) is reflected to B'(−5 1/4, −3 1/2). Which axis is the mirror?", o: ["The x-axis", "The y-axis"], a: 0, why: "y changed sign and x stayed the same, so the mirror is the x-axis.", p: 243, ex: [8, "Example 3 · p. 240"], t: 52.4 },
+        { q: "Test Practice: Which ordered pair is the reflection of Y(1 3/4, −4) across the x-axis?", o: ["(−4, 1 3/4)", "(1 3/4, −4)", "(1 3/4, 4)", "(−1 3/4, 4)"], a: 2, why: "Across the x-axis, x stays 1 3/4 and y changes sign: (1 3/4, 4).", p: 243, ex: [6, "Example 1 · p. 238"], t: 22.8 }
+      ],
+      [
+        { q: "The dining hall is at D(−4.5, 4.5). The flag pole D' is D reflected across the y-axis. The campfire D'' is D' reflected across the x-axis. Where is the campfire?", o: ["(−4.5, −4.5)", "(4.5, 4.5)", "(4.5, −4.5)", "(−4.5, 4.5)"], a: 2, why: "Across the y-axis: D'(4.5, 4.5). Then across the x-axis: D''(4.5, −4.5).", p: 244, ex: [9, "Apply · p. 241"], t: 22.8 },
+        { q: "The swings are at S(2 1/2, −2). S' is S reflected across the x-axis. The lake S'' is S' reflected across the y-axis. Where is the lake?", o: ["(−2 1/2, 2)", "(2 1/2, 2)", "(−2 1/2, −2)", "(2, −2 1/2)"], a: 0, why: "Across the x-axis: S'(2 1/2, 2). Then across the y-axis: S''(−2 1/2, 2).", p: 244, ex: [9, "Apply · p. 241"], t: 39.0 },
+        { q: "Find the error. A student reflected Y(1.5, −2) across the x-axis and wrote Y'(−1.5, −2). What is the correct answer?", o: ["(−1.5, 2)", "(1.5, 2)", "(1.5, −2)", "(−1.5, −2)"], a: 1, why: "Across the x-axis, y changes sign, not x. The student changed the wrong coordinate. Y'(1.5, 2).", p: 244, ex: [5, "The Two Rules · p. 237"], t: 22.8 },
+        { q: "Always, sometimes or never true? When a point is reflected across the x-axis, the new point has a negative y-coordinate.", o: ["Always", "Sometimes", "Never"], a: 1, why: "Sometimes. (3, 2) becomes (3, −2): negative. But (3, −2) becomes (3, 2): positive.", p: 244, ex: [5, "The Two Rules · p. 237"], t: 22.8 },
+        { q: "A point is on the y-axis. It is reflected across the x-axis. What is the x-coordinate of the new point?", o: ["0", "The same as the y-coordinate", "A negative number", "You cannot tell"], a: 0, why: "A point on the y-axis has x = 0. Across the x-axis, x stays the same, so x is still 0.", p: 244, ex: [5, "The Two Rules · p. 237"], t: 22.8 }
+      ]
+    ]
+  },
+  {
+    id: "4-7", module: 4, week: 3, title: "Absolute Value and Distance", pages: "245–254", published: true,
+    ican: "I can find the distance between two points with the same x or the same y.",
+    video: "assets/4-7/video.mp4", poster: "assets/4-7/poster.jpg",
+    slides: Array.from({ length: 12 }, (_, i) => `assets/4-7/slides/s-${String(i + 1).padStart(2, "0")}.jpg`),
+    pdf: "assets/4-7/Lesson_4-7_Absolute_Value_and_Distance_Slides.pdf",
+    words: [
+      ["Distance", "المسافة", "How far apart two points are. Never negative."],
+      ["Absolute value", "القيمة المطلقة", "Distance from 0. |−4| = 4"],
+      ["Horizontal", "أفقي", "Left and right (same y)."],
+      ["Vertical", "رأسي", "Up and down (same x)."],
+      ["Quadrant", "الربع", "One of the 4 parts of the coordinate plane."]
+    ],
+    notes: [
+      "Same y: horizontal distance. Use the x-coordinates.",
+      "Same x: vertical distance. Use the y-coordinates.",
+      "Same quadrant: SUBTRACT the absolute values.",
+      "Different quadrants: ADD the absolute values.",
+      "Distance is never negative."
+    ],
+    quizzes: [
+      [
+        { q: "How far apart are (−4, 2) and (1, 2)?", o: ["3 units", "5 units", "6 units"], a: 1, why: "Same y. Different quadrants, so add: |−4| + |1| = 4 + 1 = 5 units.", p: 246, ex: [4, "Horizontal Distance · p. 246"], t: 8.0 },
+        { q: "How far apart are (−5, −4) and (−1, −4)?", o: ["4 units", "6 units", "1 unit"], a: 0, why: "Same y. Same quadrant, so subtract: |−5| − |−1| = 5 − 1 = 4 units.", p: 245, ex: [4, "Horizontal Distance · p. 245"], t: 24.8 },
+        { q: "Find the distance between E(−0.75, 1) and F(0.25, 1).", o: ["0.5 unit", "0.25 unit", "1 unit"], a: 2, why: "Different quadrants, so add: 0.75 + 0.25 = 1 unit.", p: 247, ex: [6, "Example 2 · p. 247"], t: 8.0 },
+        { q: "Find the distance between D(−1, −1/2) and C(−1, −2).", o: ["2 1/2 units", "1 1/2 units", "1/2 unit"], a: 1, why: "Same x. Both are in Quadrant III, so subtract: 2 − 1/2 = 1 1/2 units.", p: 249, ex: [7, "Example 3 · p. 249"], t: 24.8 },
+        { q: "Find the distance between E(0.5, 1.5) and F(0.5, −2).", o: ["3.5 units", "0.5 unit", "2 units"], a: 0, why: "Same x. Different quadrants, so add: 1.5 + 2 = 3.5 units.", p: 250, ex: [8, "Example 4 · p. 250"], t: 41.8 }
+      ],
+      [
+        { q: "Find the distance between X(−2, 3) and Y(−2, 1 1/4).", o: ["4 1/4 units", "1 3/4 units", "2 units"], a: 1, why: "Same x. Same quadrant, so subtract: 3 − 1 1/4 = 1 3/4 units.", p: 253, ex: [7, "Example 3 · p. 249"], t: 24.8 },
+        { q: "Find the distance between Y(1, −3/4) and Z(−1, −3/4).", o: ["2 units", "0 units", "1 1/2 units"], a: 0, why: "Same y. Different quadrants, so add: 1 + 1 = 2 units.", p: 253, ex: [6, "Example 2 · p. 247"], t: 8.0 },
+        { q: "Find the distance between A(−1, 1.5) and B(−1, −1.5).", o: ["0 units", "1.5 units", "3 units"], a: 2, why: "Same x. Different quadrants, so add: 1.5 + 1.5 = 3 units.", p: 253, ex: [8, "Example 4 · p. 250"], t: 41.8 },
+        { q: "Find the distance between C(3.5, −0.25) and D(0.5, −0.25).", o: ["4 units", "3 units", "3.25 units"], a: 1, why: "Same y. Same quadrant, so subtract: 3.5 − 0.5 = 3 units.", p: 253, ex: [4, "Horizontal Distance · p. 245"], t: 24.8 },
+        { q: "Test Practice: What is the vertical distance between C(2, −0.8) and D(2, 1.2)?", o: ["0 units", "0.4 unit", "1 unit", "2 units"], a: 3, why: "Different quadrants, so add: 0.8 + 1.2 = 2 units.", p: 253, ex: [8, "Example 4 · p. 250"], t: 41.8 }
+      ],
+      [
+        { q: "Kennedy's house is at (2, −3/4). Maple Avenue Park is at (2, 1 1/2). Oak Woods Park is at (−1/2, −3/4). Which park is closer to her house?", o: ["Maple Avenue Park", "Oak Woods Park", "They are the same distance"], a: 0, why: "Maple: 3/4 + 1 1/2 = 2 1/4. Oak: 2 + 1/2 = 2 1/2. Maple Avenue Park is closer.", p: 254, ex: [9, "Apply · p. 251"], t: 41.8 },
+        { q: "The dog park is at (2, 4). James lives at (−1.5, 4). Amber lives at (2, 0.25). Who walks farther to the dog park?", o: ["James", "Amber", "They walk the same distance"], a: 1, why: "James: 1.5 + 2 = 3.5 blocks. Amber: 4 − 0.25 = 3.75 blocks. Amber walks farther.", p: 254, ex: [9, "Apply · p. 251"], t: 8.0 },
+        { q: "Fernando lives at (−2 1/2, 2 1/4). Cobblestone Park is at (1 3/4, 2 1/4). Blue Limestone Park is at (−2 1/2, −1 1/2). Which park gives the longer walk?", o: ["Cobblestone Park", "Blue Limestone Park", "They are the same distance"], a: 0, why: "Cobblestone: 2 1/2 + 1 3/4 = 4 1/4. Blue Limestone: 2 1/4 + 1 1/2 = 3 3/4. Cobblestone is longer.", p: 252, ex: [9, "Apply · p. 251"], t: 8.0 },
+        { q: "Yara says the vertical distance between two points is −1.5 units. Why is Yara wrong?", o: ["The points must be in the same quadrant", "She should add, not subtract", "Distance is never negative", "Vertical distance uses x"], a: 2, why: "Distance is how far apart the points are. It is never negative. The distance is 1.5 units.", p: 254, ex: [10, "Key Notes · p. 245"], t: 41.8 },
+        { q: "Which two points have a vertical distance of 1.5 units?", o: ["(0, 0) and (1.5, 0)", "(2, 1) and (2, −0.5)", "(1, 1) and (1, 2)", "(0, 1.5) and (0, −1.5)"], a: 1, why: "Same x, different quadrants: 1 + 0.5 = 1.5. (0, 0) and (1.5, 0) are 1.5 apart, but that is horizontal.", p: 254, ex: [5, "Vertical Distance · p. 248"], t: 41.8 }
+      ]
+    ]
+  }
 ];
