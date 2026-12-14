@@ -174,8 +174,94 @@ const LESSONS = [
       ]
     ]
   },
-  { id: "4-4", module: 4, week: 2, title: "Rational Numbers", pages: "215–224", published: false },
-  { id: "4-5", module: 4, week: 2, title: "The Coordinate Plane", pages: "225–236", published: false },
+  {
+    id: "4-4", module: 4, week: 2, title: "Rational Numbers", pages: "215–224", published: true,
+    ican: "I can graph, compare and order rational numbers. I can find their absolute value.",
+    video: "assets/4-4/video.mp4", poster: "assets/4-4/poster.jpg",
+    slides: Array.from({ length: 11 }, (_, i) => `assets/4-4/slides/s-${String(i + 1).padStart(2, "0")}.jpg`),
+    pdf: "assets/4-4/Lesson_4-4_Rational_Numbers_Slides.pdf",
+    words: [
+      ["Rational number", "عدد نسبي", "A number you can write as a fraction a/b.  −0.7, 2 3/5"],
+      ["Fraction", "كسر", "Part of a whole: 3/4"],
+      ["Decimal", "عدد عشري", "A number with a point: 2.6"],
+      ["Absolute value", "القيمة المطلقة", "The distance from 0. |−2.5| = 2.5"],
+      ["Order", "رتّب", "Put numbers from least to greatest."]
+    ],
+    notes: [
+      "A rational number is any number you can write as a fraction. Integers, fractions and decimals are all rational.",
+      "To graph, change fractions to decimals, then put a dot. Label it in its first form.",
+      "Absolute value is the distance from 0: |−53.4| = 53.4.",
+      "To compare, write both as decimals. Farther right = greater.",
+      "To order, write all as decimals, graph, and read left to right."
+    ],
+    quizzes: [
+      [
+        { q: "Is −3.77 a rational number?", o: ["Yes. It can be written as a fraction.", "No. It is a decimal.", "No. It is negative.", "No. It is not a whole number."], a: 0, why: "−3.77 = −377/100. Any number you can write as a fraction is rational.", p: 215, ex: [4, "Rational Numbers · p. 215"], t: 7.3 },
+        { q: "Write −1/5 as a decimal.", o: ["−0.15", "−1.5", "−0.2", "−0.5"], a: 2, why: "1 ÷ 5 = 0.2, so −1/5 = −0.2.", p: 216, ex: [5, "Example 1 · p. 216"], t: 16.2 },
+        { q: "The lowest point in a cave is −53.4 meters. How many meters does a hiker go down?", o: ["−53.4 m", "53.4 m", "0 m", "106.8 m"], a: 1, why: "Distance is the absolute value: |−53.4| = 53.4.", p: 217, ex: [6, "Example 2 · p. 217"], t: 34.3 },
+        { q: "Compare −0.51 and −12/25.", o: ["−0.51 > −12/25", "−0.51 < −12/25", "−0.51 = −12/25"], a: 1, why: "−12/25 = −0.48. −0.51 is farther left, so it is less.", p: 219, ex: [7, "Example 3 · p. 219"], t: 45.0 },
+        { q: "Order {−2.46, −2 22/25, −2 1/10} from least to greatest.", o: ["−2 1/10, −2.46, −2 22/25", "−2 22/25, −2.46, −2 1/10", "−2.46, −2 22/25, −2 1/10", "−2 22/25, −2 1/10, −2.46"], a: 1, why: "As decimals: −2.88, −2.46, −2.1. Least to greatest: −2.88, −2.46, −2.1.", p: 220, ex: [8, "Example 4 · p. 220"], t: 45.0 }
+      ],
+      [
+        { q: "Mammoth Cave goes down to −124.1 meters. A hiker goes to the bottom. How many meters did the hiker travel?", o: ["−124.1 m", "0 m", "124.1 m", "248.2 m"], a: 2, why: "Distance is the absolute value: |−124.1| = 124.1.", p: 223, ex: [6, "Example 2 · p. 217"], t: 34.3 },
+        { q: "A scuba diver is at −80 1/2 feet. How many feet must the diver travel to reach the surface?", o: ["80 1/2 ft", "−80 1/2 ft", "0 ft", "161 ft"], a: 0, why: "The surface is 0. The distance is |−80 1/2| = 80 1/2 feet.", p: 223, ex: [6, "Example 2 · p. 217"], t: 34.3 },
+        { q: "Which sign makes this true?  −0.24 ___ −3/16", o: ["<", ">", "="], a: 0, why: "−3/16 = −0.1875. −0.24 is farther left, so −0.24 < −3/16.", p: 223, ex: [7, "Example 3 · p. 219"], t: 45.0 },
+        { q: "Which sign makes this true?  −4 4/25 ___ −4.16", o: ["<", ">", "="], a: 2, why: "4/25 = 0.16, so −4 4/25 = −4.16. They are equal.", p: 223, ex: [7, "Example 3 · p. 219"], t: 45.0 },
+        { q: "Test Practice: Order −1.75, 2, 1.25, −2, 0 from least to greatest.", o: ["−1.75, −2, 0, 1.25, 2", "−2, −1.75, 0, 1.25, 2", "0, 1.25, −1.75, 2, −2", "2, 1.25, 0, −1.75, −2"], a: 1, why: "−2 is farther left than −1.75. Then 0, 1.25, 2.", p: 223, ex: [8, "Example 4 · p. 220"], t: 45.0 }
+      ],
+      [
+        { q: "Change in rainfall from the average: Week 1 +1/2 in., Week 2 −1.6 in., Week 3 +0.3 in., Week 4 −1 1/2 in. Which week was closest to the average?", o: ["Week 1", "Week 2", "Week 3", "Week 4"], a: 2, why: "Closest to average means closest to 0. The absolute values are 0.5, 1.6, 0.3, 1.5. 0.3 is the least.", p: 222, ex: [6, "Example 2 · p. 217"], t: 34.3 },
+        { q: "Change in pumpkin weight from the class record: Ricky +1/5 lb, Debbie −0.18 lb, Suni +3 1/4 oz, Leonora −3 oz. Whose pumpkins broke the record?", o: ["Ricky and Suni", "Debbie and Leonora", "Only Suni", "Only Debbie"], a: 0, why: "Breaking the record means more than the record: a positive change. Ricky and Suni are positive.", p: 221, ex: [7, "Example 3 · p. 219"], t: 45.0 },
+        { q: "A student says −2 1/4 < −2.2 and |−2 1/4| < |−2.2|. Is the student correct?", o: ["Yes, both are true", "No: |−2 1/4| is greater than |−2.2|", "No: −2 1/4 is greater than −2.2", "No: both are false"], a: 1, why: "−2.25 < −2.2 is true. But |−2.25| = 2.25 is greater than 2.2.", p: 224, ex: [7, "Example 3 · p. 219"], t: 45.0 },
+        { q: "x and y are both less than 0, and x < y. Is −x > −y true?", o: ["Always", "Sometimes", "Never"], a: 0, why: "Try x = −3, y = −1: −x = 3 and −y = 1, and 3 > 1. The opposites swap order every time.", p: 224, ex: [8, "Example 4 · p. 220"], t: 45.0 },
+        { q: "Order {−4.25, −4 7/10, −4 3/20} from least to greatest.", o: ["−4.25, −4 7/10, −4 3/20", "−4 3/20, −4.25, −4 7/10", "−4 7/10, −4.25, −4 3/20", "−4 7/10, −4 3/20, −4.25"], a: 2, why: "As decimals: −4.7, −4.25, −4.15. Least to greatest: −4.7, −4.25, −4.15.", p: 223, ex: [8, "Example 4 · p. 220"], t: 45.0 }
+      ]
+    ]
+  },
+  {
+    id: "4-5", module: 4, week: 2, title: "The Coordinate Plane", pages: "225–236", published: true,
+    ican: "I can name and graph points with fractions and decimals on the coordinate plane.",
+    video: "assets/4-5/video.mp4", poster: "assets/4-5/poster.jpg",
+    slides: Array.from({ length: 12 }, (_, i) => `assets/4-5/slides/s-${String(i + 1).padStart(2, "0")}.jpg`),
+    pdf: "assets/4-5/Lesson_4-5_The_Coordinate_Plane_Slides.pdf",
+    words: [
+      ["Coordinate plane", "المستوى الإحداثي", "Two number lines that cross at 0."],
+      ["x-axis", "المحور السيني", "The horizontal number line (left and right)."],
+      ["y-axis", "المحور الصادي", "The vertical number line (up and down)."],
+      ["Origin", "نقطة الأصل", "Where the axes cross: (0, 0)."],
+      ["Ordered pair", "زوج مرتب", "(x, y). x first, then y."],
+      ["Quadrant", "الربع", "One of the 4 parts: I, II, III, IV."]
+    ],
+    notes: [
+      "Ordered pair (x, y): x first (left/right), then y (up/down).",
+      "Quadrant I (+, +), Quadrant II (−, +), Quadrant III (−, −), Quadrant IV (+, −).",
+      "x = 0 → on the y-axis. y = 0 → on the x-axis. Points on an axis are in no quadrant.",
+      "To graph: start at the origin, move x, then move y, then put a dot."
+    ],
+    quizzes: [
+      [
+        { q: "In which quadrant is the point (−3/4, 1 1/2)?", o: ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"], a: 1, why: "x is negative and y is positive: (−, +) is Quadrant II.", p: 226, ex: [5, "Example 1 · p. 226"], t: 21.3 },
+        { q: "In which quadrant is the point (−2 1/2, −2 1/2)?", o: ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"], a: 2, why: "Both are negative: (−, −) is Quadrant III.", p: 226, ex: [5, "Example 1 · p. 226"], t: 57.2 },
+        { q: "On which axis is the point (0, 2/5)?", o: ["x-axis", "y-axis", "In Quadrant I"], a: 1, why: "x = 0, so you only move up. The point is on the y-axis.", p: 226, ex: [6, "Example 2 · p. 226"], t: 7.4 },
+        { q: "On which axis is the point (0.25, 0)?", o: ["x-axis", "y-axis", "In Quadrant I"], a: 0, why: "y = 0, so you only move right. The point is on the x-axis.", p: 226, ex: [6, "Example 2 · p. 226"], t: 7.4 },
+        { q: "From the origin, point D is 1 1/2 units right and 1 unit down. What ordered pair names point D?", o: ["(−1, 1 1/2)", "(1 1/2, −1)", "(1 1/2, 1)", "(−1 1/2, −1)"], a: 1, why: "x comes first: right 1 1/2. Then y: down 1. D(1 1/2, −1).", p: 228, ex: [7, "Example 3 · p. 228"], t: 31.5 }
+      ],
+      [
+        { q: "In which quadrant is (−1 1/2, −2 1/4)?", o: ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"], a: 2, why: "(−, −) is Quadrant III.", p: 235, ex: [5, "Example 1 · p. 226"], t: 21.3 },
+        { q: "In which quadrant is (5 3/4, −6 1/5)?", o: ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"], a: 3, why: "(+, −) is Quadrant IV.", p: 235, ex: [5, "Example 1 · p. 226"], t: 21.3 },
+        { q: "In which quadrant is (−3 1/2, 2 4/5)?", o: ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"], a: 1, why: "(−, +) is Quadrant II.", p: 235, ex: [5, "Example 1 · p. 226"], t: 21.3 },
+        { q: "On which axis is the point (−2/3, 0)?", o: ["x-axis", "y-axis", "In Quadrant II"], a: 0, why: "y = 0, so the point is on the x-axis.", p: 235, ex: [6, "Example 2 · p. 226"], t: 7.4 },
+        { q: "Test Practice: How do you graph X(−1 1/2, 2) from the origin?", o: ["Right 1 1/2, up 2", "Left 1 1/2, up 2", "Up 1 1/2, left 2", "Left 2, up 1 1/2"], a: 1, why: "x = −1 1/2: move left 1 1/2. y = 2: move up 2.", p: 235, ex: [8, "Example 5 · p. 232"], t: 44.2 }
+      ],
+      [
+        { q: "The library is at (0, −3/4). The dry cleaner is 3 blocks west and 5 blocks north of the library. Where is the dry cleaner?", o: ["(3, 4 1/4)", "(−3, 4 1/4)", "(−3, 5)", "(5, −3 3/4)"], a: 1, why: "West = left: x = 0 − 3 = −3. North = up: y = −3/4 + 5 = 4 1/4.", p: 233, ex: [9, "Apply · p. 233"], t: 44.2 },
+        { q: "The post office is at (−1, 1 1/4). The market is 6 blocks east and 2 blocks south of it. Where is the market?", o: ["(5, −3/4)", "(−7, −3/4)", "(5, 3 1/4)", "(−7, 3 1/4)"], a: 0, why: "East = right: −1 + 6 = 5. South = down: 1 1/4 − 2 = −3/4.", p: 234, ex: [9, "Apply · p. 233"], t: 44.2 },
+        { q: "The point (a, b) is in Quadrant I. In which quadrant is (a, −b)?", o: ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"], a: 3, why: "a is positive. −b is negative. (+, −) is Quadrant IV.", p: 236, ex: [4, "The Four Quadrants · p. 225"], t: 7.4 },
+        { q: "The point (−m, n) is in Quadrant I. What must be true?", o: ["m is positive, n is positive", "m is negative, n is positive", "m is negative, n is negative", "m is positive, n is negative"], a: 1, why: "In Quadrant I, −m is positive, so m is negative. n is positive.", p: 236, ex: [4, "The Four Quadrants · p. 225"], t: 7.4 },
+        { q: "True or false? A point can be named by more than one ordered pair.", o: ["True", "False"], a: 1, why: "Each point has exactly one x and one y, so it has only one ordered pair.", p: 236, ex: [7, "Example 3 · p. 228"], t: 31.5 }
+      ]
+    ]
+  },
   { id: "4-6", module: 4, week: 3, title: "Graph Reflections of Points", pages: "237–244", published: false },
   { id: "4-7", module: 4, week: 3, title: "Absolute Value and Distance", pages: "245–254", published: false }
 ];

@@ -210,6 +210,25 @@ function champion(m) {
 .mini{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .mini .aw{font-size:30px}
 @media (prefers-reduced-motion:reduce){.rays{display:none}}
+/* home trophy case */
+.tcase{display:flex;gap:18px;align-items:center;flex-wrap:wrap;text-decoration:none;color:#f6ead8;margin:0 0 34px;padding:20px 22px;border-radius:26px;
+  background:radial-gradient(120% 140% at 15% 0%,#5a3a26 0%,#2c1c14 55%,#1f140e 100%);box-shadow:0 10px 0 #120b07,0 18px 30px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.tcase::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);pointer-events:none}
+.tcase .rk{display:flex;flex-direction:column;align-items:center;min-width:96px}
+.tcase .rk .ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 35% 30%,#fff6d6,#d9a521 55%,#8a6410);box-shadow:0 0 0 4px rgba(217,165,33,.35),0 0 24px rgba(217,165,33,.45)}
+.tcase .rk b{margin-top:8px;font-size:15px;letter-spacing:.5px;color:#f3c75a}
+.tcase .rk small{font-size:12px;color:#c9b39c}
+.tcase .plaques{flex:1 1 420px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.plq{border-radius:18px;padding:12px 8px 10px;text-align:center;background:rgba(255,255,255,.06);border:2px solid var(--m);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.plq .e{font-size:36px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.plq.zero .e{filter:grayscale(1);opacity:.35}
+.plq .c{font-size:24px;font-weight:700;margin-top:6px;color:var(--m)}
+.plq .c span{font-size:14px;font-weight:500;color:#c9b39c}
+.plq .l{font-size:12px;color:#d9c7b2;letter-spacing:.3px}
+.plq .pb{height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin:8px 6px 0;overflow:hidden}
+.plq .pb i{display:block;height:100%;background:var(--m);border-radius:9px}
+.tcase .go{background:#f3c75a;color:#2c1c14;border-radius:99px;padding:10px 18px;font-weight:700;white-space:nowrap}
+@media (max-width:640px){.tcase .rk{width:100%}.tcase .plaques{grid-template-columns:repeat(2,1fr)}.tcase .go{width:100%;text-align:center}}
 </style>
 <div class="celebrate" id="cel" role="dialog" aria-modal="true" aria-labelledby="celT"><div class="rays"></div><div class="cbox" id="celBox"></div></div>
 <style>
@@ -309,8 +328,7 @@ function viewHome() {
     <div class="cont"><img src="${nx.poster}" alt=""><div class="grow"><small>${allDone ? "All posted lessons done!" : "Continue learning"}</small><h2>Lesson ${nx.id} · ${esc(nx.title)}</h2>
       <div class="bar"><i style="width:${lessonPct(nx)}%"></i></div></div>
       <a class="btn" href="#lesson-${nx.id}">Go ▶</a></div>
-    <a class="cont" href="#trophies" style="text-decoration:none;margin-top:0"><span style="font-size:54px">${rankOf(starTotal()).r[1]}</span><div class="grow"><small>My Trophy Room · Rank: ${rankOf(starTotal()).r[2]}</small>
-      <div class="mini"><span class="aw">${PUB.map(l => AWARDS.map((a, i) => `<span style="${S.passed[qk(l, i)] ? "" : "filter:grayscale(1);opacity:.25"}">${a.e}</span>`).join("")).join(" ")}</span></div></div><span class="btn alt">See all ▶</span></a>
+    ${homeTrophies()}
     <h2 class="sec-title">Term 2 Modules</h2>
     <div class="mods">${MODULES.map(modCard).join("")}</div>
   </div>`;
@@ -578,6 +596,20 @@ function champion(m) {
   $("#celBox").innerHTML = `<div class="award wiggle">🎖️</div><h2 id="celT">MODULE CHAMPION!</h2><p>You won every award in Module ${m.n}. You are a math legend!</p><button class="btn" id="celOk">Amazing! ▶</button>`;
   $("#cel").classList.add("open"); snd("big"); setTimeout(() => fireworks(12), 400);
   $("#celOk").onclick = () => $("#cel").classList.remove("open");
+}
+
+/* home trophy case */
+function homeTrophies() {
+  const { r } = rankOf(starTotal());
+  const n = PUB.length;
+  const metals = ["#d08a4e", "#cfd6dc", "#f3c75a"];
+  const plq = (e, label, got, tot, m) => `<div class="plq${got ? "" : " zero"}" style="--m:${m}"><div class="e">${e}</div><div class="c">${got}<span> / ${tot}</span></div><div class="l">${label}</div><div class="pb"><i style="width:${tot ? got / tot * 100 : 0}%"></i></div></div>`;
+  const open = MODULES.filter(m => m.open);
+  const champs = open.filter(m => S.champ && S.champ[m.n] || champ(m)).length;
+  return `<a class="tcase" href="#trophies" aria-label="Open my Trophy Room">
+    <div class="rk"><div class="ring">${r[1]}</div><b>${esc(r[2])}</b><small>⭐ ${starTotal()} stars</small></div>
+    <div class="plaques">${AWARDS.map((a, i) => plq(a.e, ["Bronze medals", "Silver medals", "Gold trophies"][i], PUB.filter(l => S.passed[qk(l, i)]).length, n, metals[i])).join("")}${plq("🎖️", "Champion badges", champs, open.length, "#e98b6d")}</div>
+    <span class="go">Trophy Room ▶</span></a>`;
 }
 
 /* trophy room */
