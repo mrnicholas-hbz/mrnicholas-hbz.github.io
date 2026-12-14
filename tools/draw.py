@@ -32,7 +32,7 @@ def text(ctx, s, x, y, size, color=INK, bold=True, anchor="c", font=FONT):
 
 
 def number_line(ctx, x0, x1, y, lo, hi, dots=(), dot_alpha=1.0, label_size=30,
-                color_labels=True, highlight=None, lw=5):
+                color_labels=True, highlight=None, lw=5, every=1):
     """Horizontal number line from lo..hi between x0 and x1. Returns pos(n)->x."""
     pad = 40
     step = (x1 - x0 - 2 * pad) / (hi - lo)
@@ -45,10 +45,12 @@ def number_line(ctx, x0, x1, y, lo, hi, dots=(), dot_alpha=1.0, label_size=30,
         ctx.close_path(); ctx.fill()
     for n in range(lo, hi + 1):
         x = pos(n)
+        if n % every: continue
         ctx.set_source_rgb(*INK); ctx.set_line_width(lw * 0.7)
         h = 20 if n == 0 else 14
         ctx.move_to(x, y - h); ctx.line_to(x, y + h); ctx.stroke()
         c = col(n) if color_labels else INK
+        if n % every: continue
         text(ctx, str(n).replace("-", "−"), x, y + 34 + label_size * 0.6, label_size, c)
     for i, n in enumerate(dots):
         a = dot_alpha[i] if isinstance(dot_alpha, (list, tuple)) else dot_alpha
@@ -81,8 +83,8 @@ def vertical_line(ctx, x, y0, y1, lo, hi, labels=None, dots=(), label_size=26, e
     return pos
 
 
-def png_number_line(path, lo, hi, dots=(), w=1600, h=230, label_size=34):
+def png_number_line(path, lo, hi, dots=(), w=1600, h=230, label_size=34, every=1):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
     c = cairo.Context(s)
-    number_line(c, 20, w - 20, 80, lo, hi, dots, label_size=label_size)
+    number_line(c, 20, w - 20, 80, lo, hi, dots, label_size=label_size, every=every)
     s.write_to_png(path)

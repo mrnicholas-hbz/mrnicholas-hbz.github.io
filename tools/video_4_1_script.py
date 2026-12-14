@@ -64,3 +64,9 @@ SCENES = [
         ("Now, go try the quizzes. See you next time!", "Now try the quizzes. See you next time!", "wave", 1.04),
     ]),
 ]
+
+TAG = "Lesson 4-1 · Represent Integers"
+TURN = {"q1": "A dolphin is 20 feet below sea level.", "q2": "What integer shows this?",
+        "opts": [("A", "20"), ("B", "−20"), ("C", "0")], "wrong": "A", "right": "B",
+        "note": "Below sea level means negative"}
+from scenes_4_1 import SCENE_FN

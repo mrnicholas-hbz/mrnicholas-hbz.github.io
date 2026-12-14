@@ -113,7 +113,7 @@ for sc in tl["scenes"]:
     for ln in sc["lines"]:
         c, t = ln["cue"], ln["start"]
         if c in ("d0", "d1", "d2"): put(pop(), ln["end"] - 0.35)
-        elif c in ("neg", "pos", "zero", "miami", "caribou", "dot", "arrow", "sea", "line"): put(pop(), t, 0.7)
+        elif c and c not in ("wave", "countdown", "wrong", "right", "cheer"): put(pop(), t, 0.7)
         elif c == "countdown":
             for i in range(4): put(tick(), ln["end"] + 0.4 + i)
         elif c == "wrong": put(bonk(), ln["start"] + 0.35)

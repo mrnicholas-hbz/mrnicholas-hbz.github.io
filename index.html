@@ -245,7 +245,10 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const qk = (l, i) => `${l.id}-${i + 1}`;
 const lessonDone = l => l.published && S.passed[qk(l, 0)] && S.passed[qk(l, 1)];   /* Warm-Up + Test Ready */
 const trophy = l => l.published && S.passed[qk(l, 2)];
-const lessonOpen = l => { if (!l.published) return false; const i = PUB.indexOf(l); return i === 0 || lessonDone(PUB[i - 1]); };
+const opensOn = l => { const d = new Date(TERM_START + "T00:00:00"); d.setDate(d.getDate() + ((l.week || 1) - 1) * 7); return d; };
+const dateOpen = l => new Date() >= opensOn(l);
+const fmtDate = d => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+const lessonOpen = l => { if (!l.published) return false; const i = PUB.indexOf(l); return i === 0 || dateOpen(l) || lessonDone(PUB[i - 1]); };
 const starTotal = () => Object.values(S.best).reduce((a, b) => a + b, 0);
 
 /* sounds */
@@ -320,12 +323,12 @@ function viewModule(n) {
   if (!m || !m.open) return viewHome();
   const ls = LESSONS.filter(l => l.module === n), pub = ls.filter(l => l.published);
   const row = l => {
-    if (!l.published) return `<div class="lrow locked"><div class="ph">🔒</div><div><h3>Lesson ${l.id} · ${esc(l.title)}</h3><span>Coming soon</span></div><span></span></div>`;
+    if (!l.published) return `<div class="lrow locked"><div class="ph">🔒</div><div><h3>Lesson ${l.id} · ${esc(l.title)}</h3><span>Coming soon · Week ${l.week || ""}</span></div><span></span></div>`;
     const open = lessonOpen(l), d = lessonDone(l);
     const tags = `<span class="tag">🎬 Video</span><span class="tag">🖼 Slides</span>` + [0, 1, 2].map(i => lvlTag(l, i)).join("") + (trophy(l) ? `<span class="tag done">🏆 Trophy</span>` : "");
     const isNew = open && PUB.indexOf(l) > 0 && !S.reach[l.id];
     return `<div class="lrow ${open ? "" : "locked"}"><img src="${l.poster}" alt=""><div><h3>Lesson ${l.id} · ${esc(l.title)}${isNew ? `<span class="new">NEW!</span>` : ""}</h3><div class="tags">${tags}</div></div>
-      ${open ? `<a class="btn" href="#lesson-${l.id}">${d ? "Review" : "Start"} ▶</a>` : `<span>🔒 Finish the lesson before</span>`}</div>`;
+      ${open ? `<a class="btn" href="#lesson-${l.id}">${d ? "Review" : "Start"} ▶</a>` : `<span>🔒 Opens ${fmtDate(opensOn(l))}<br><small>or finish the lesson before</small></span>`}</div>`;
   };
   $("#app").innerHTML = `<section class="mhead"><div class="wrap"><small>Module ${n} · Book pages ${m.pages}</small><h1>${esc(m.title)}</h1></div></section>
   <div class="wrap"><div class="glance"><div><b>${ls.length}</b>lessons</div><div><b>${pub.length}</b>ready now</div><div><b>${ls.filter(lessonDone).length}</b>finished</div><div><b>${pub.filter(trophy).length}</b>🏆 trophies</div></div>
