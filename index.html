@@ -364,9 +364,23 @@ function beep(kind) {
 const MUS = { on: false, timer: null, next: 0, i: 0, out: null, noise: null }; window.__mus = MUS;
 const MUS_KEY = () => WHO ? `hbz-g6-music:${WHO.cls}:${WHO.code}` : "hbz-g6-music";
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);
-const MEL = [72,0,76,79,76,0,72,74, 76,0,72,69,72,0,0,0, 69,0,72,77,76,0,74,72, 74,0,71,74,79,0,0,0,
-             79,0,76,72,76,79,84,0, 81,0,79,76,72,0,76,0, 77,0,76,74,72,0,69,72, 74,76,74,71,67,0,0,0];
-const CH = [[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[55,59,62]]];
+/* three tracks: one per quiz level. Each week the key and tempo shift a little so it doesn't get stale. */
+const TRACKS = [
+  { /* Warm-Up: bouncy and bright */ bpm: 112, lead: "triangle", lv: 0.07, drums: "light",
+    mel: [72,0,76,79,76,0,72,74, 76,0,72,69,72,0,0,0, 69,0,72,77,76,0,74,72, 74,0,71,74,79,0,0,0,
+          79,0,76,72,76,79,84,0, 81,0,79,76,72,0,76,0, 77,0,76,74,72,0,69,72, 74,76,74,71,67,0,0,0],
+    ch: [[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[55,59,62]]] },
+  { /* Test Ready: steady and focused */ bpm: 100, lead: "sine", lv: 0.08, drums: "soft",
+    mel: [69,72,76,72,69,72,76,72, 65,69,72,69,65,69,72,69, 67,72,76,72,67,72,76,79, 67,71,74,71,67,71,74,71,
+          76,0,74,72,74,0,72,69, 72,0,69,65,69,0,0,0, 72,0,74,76,79,0,76,72, 74,0,71,67,71,0,0,0],
+    ch: [[45,[57,60,64]],[41,[57,60,65]],[48,[55,60,64]],[43,[55,59,62]]] },
+  { /* Boss Level: fast, minor, epic */ bpm: 132, lead: "square", lv: 0.035, drums: "boss",
+    mel: [74,0,74,77,81,0,77,74, 70,0,70,74,77,0,74,70, 72,0,72,76,79,0,76,72, 73,0,76,79,81,0,0,0,
+          81,79,77,74,77,0,74,0, 77,74,70,74,70,0,67,0, 79,76,72,76,79,0,84,0, 81,0,79,0,76,0,73,0],
+    ch: [[38,[62,65,69]],[34,[58,62,65]],[36,[60,64,67]],[33,[57,61,64]]] }
+];
+const WEEK_SHIFT = [[0, 1], [2, 1.04], [-3, 0.97], [5, 1.02], [-2, 1.05], [3, 0.98]];
+function musWeek() { const d = new Date(), y = new Date(d.getFullYear(), 0, 1); return WEEK_SHIFT[Math.floor((d - y) / 6048e5) % WEEK_SHIFT.length]; }
 function musNote(f, t, len, type, vol) {
   const o = AC.createOscillator(), g = AC.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t);
@@ -385,19 +399,25 @@ function musKick(t) {
   o.connect(g).connect(MUS.out); o.start(t); o.stop(t + 0.2);
 }
 function musTick() {
-  const E8 = 60 / 112 / 2;                       /* eighth note at 112 BPM */
+  const T = MUS.track, [tr, sp] = MUS.wk, E8 = 60 / (T.bpm * sp) / 2, boss = T.drums === "boss";
   while (MUS.next < AC.currentTime + 0.25) {
-    const t = MUS.next, i = MUS.i % 64, beat = i % 8, bar = Math.floor(i / 8) % 4, [root, tri] = CH[bar], m = MEL[i];
-    if (m) { musNote(mf(m), t, 0.22, "triangle", 0.07); musNote(mf(m + 12), t, 0.12, "sine", 0.018); }
-    if (beat === 0 || beat === 4) { musKick(t); musNote(mf(root), t, 0.2, "triangle", 0.09); }
-    if (beat === 6) musNote(mf(root + 7), t, 0.16, "triangle", 0.07);
-    if (beat === 2 || beat === 6) tri.forEach(n => musNote(mf(n), t, 0.1, "square", 0.009));
-    if (beat % 2 === 1) musHat(t, 0.018);
+    const t = MUS.next, i = (MUS.i + (MUS.flip ? 32 : 0)) % 64, beat = i % 8, bar = Math.floor(i / 8) % 4, [root, tri] = T.ch[bar], m = T.mel[i];
+    if (m) { musNote(mf(m + tr), t, boss ? 0.14 : 0.22, T.lead, T.lv); musNote(mf(m + tr + 12), t, 0.12, "sine", 0.016); }
+    if (boss) { musNote(mf(root + tr), t, 0.12, "sawtooth", 0.035); if (beat % 2 === 0) musKick(t); if (beat === 2 || beat === 6) musHat(t, 0.05); }
+    else {
+      if (beat === 0 || (beat === 4 && T.drums === "light")) musKick(t);
+      if (beat === 0 || beat === 4) musNote(mf(root + tr), t, 0.2, "triangle", 0.09);
+      if (beat === 6) musNote(mf(root + tr + 7), t, 0.16, "triangle", 0.07);
+    }
+    if (beat === 2 || beat === 6) tri.forEach(n => musNote(mf(n + tr), t, 0.1, "square", boss ? 0.006 : 0.009));
+    if (beat % 2 === 1) musHat(t, T.drums === "soft" ? 0.01 : 0.018);
     MUS.next += E8; MUS.i++;
   }
 }
-function musStart() {
-  if (MUS.on) return;
+function musStart(lv) {
+  if (MUS.on && MUS.lv === lv) return;
+  if (MUS.on) musStop();
+  MUS.lv = lv; MUS.track = TRACKS[lv] || TRACKS[0]; MUS.wk = musWeek(); MUS.flip = Math.floor(Date.now() / 6048e5) % 2 === 1;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     if (AC.state === "suspended") AC.resume();
@@ -414,20 +434,20 @@ function musStop() {
   MUS.on = false; clearInterval(MUS.timer);
   try { const g = MUS.gain, t = AC.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); setTimeout(() => g.disconnect(), 400); } catch (e) {}
 }
-function musicSync(inQuiz) {
+function musicSync(inQuiz, lv = 0) {
   const b = $("#musicB"); if (!b) return;
   let pref = false; try { pref = localStorage.getItem(MUS_KEY()) === "on"; } catch (e) {}
   MUS.inQuiz = !!inQuiz;
   b.hidden = !inQuiz; b.classList.toggle("on", pref); b.setAttribute("aria-pressed", pref);
   b.textContent = pref ? "🎵 Music on" : "🎵 Music off";
-  if (inQuiz && pref && !document.hidden) musStart(); else musStop();
+  if (inQuiz && pref && !document.hidden) musStart(lv); else musStop();
 }
 document.addEventListener("click", e => {
   if (e.target.id !== "musicB") return;
   let pref = false; try { pref = localStorage.getItem(MUS_KEY()) === "on"; localStorage.setItem(MUS_KEY(), pref ? "off" : "on"); } catch (err) {}
-  musicSync(MUS.inQuiz);
+  musicSync(MUS.inQuiz, MUS.lv || 0);
 });
-document.addEventListener("visibilitychange", () => musicSync(MUS.inQuiz));
+document.addEventListener("visibilitychange", () => musicSync(MUS.inQuiz, MUS.lv || 0));
 
 /* number line figure */
 function nl(lo, hi, dots, iq) {
@@ -608,7 +628,7 @@ function renderQuiz(lv) {
   const dots = qs.map((_, i) => `<i class="${run.picks[i] === undefined ? "" : run.picks[i] === qs[i].a ? "r" : "w"} ${i === run.i && run.i < qs.length ? "c" : ""}"></i>`).join("");
   const head = `<div class="lvl ${LV.color}"><span style="font-size:26px">${LV.icon}</span><span><b>${LV.name}</b><br>${esc(LV.note)}</span><span class="dots">${dots}</span></div>`;
   if (run.i >= qs.length) { musicSync(false); return renderResult(lv, head); }
-  musicSync(true);
+  musicSync(true, lv);
   const q = qs[run.i], pick = run.picks[run.i], answered = pick !== undefined;
   const isFig = typeof q.o[0] === "object";
   const optHtml = q.o.map((o, j) => {
