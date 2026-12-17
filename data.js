@@ -3,7 +3,7 @@ const CLASSES = [
   { id: "6A", name: "6A General", grade: 6, emoji: "🦁", codes: ["866a22fb655f4854", "bc96c05170fda161", "568d991d3431f34d", "8bee51007ebb73fa", "c166752b1edd2379", "2aa68422a0596f56", "262b2941e8704e4b", "076da8339f00d323", "6a2f727fd2a826b9", "a74b2065f4169998", "a84ea8df179762cc", "5683589d88637d23", "92158a6630d44ab4", "7c29122153e5a36f", "3851610cdd171ed8", "c60eddf22eec0ad7", "380daaa1a34002ac", "a60cbe38ad6a5c13", "c59b1906e64ef61e", "508424d2d8cd94e9", "041bb5f59b839873", "aa7729479c62843c", "fb72dbddcf078097", "20acf9d6348cb9fb"] }
 ];
 /* Live tracker: the Google Apps Script web app URL from Mr. Ramsey's private Google Sheet. Empty = tracking off. */
-const TRACKER_URL = "";
+const TRACKER_URL = "https://script.google.com/macros/s/AKfycbwtCfRbVkEng_2jAw_xrfl0SpaXgCaU2rkBJu8XK9-3B8f2AihY6W_Y1nAfmPxWcpRnBA/exec";
 
 /* Grade 6 Math — lesson data. To publish a new lesson: fill its entry and set published: true.
    Quiz levels: 0 Warm-Up (green, the book's worked examples), 1 Test Ready (yellow, the book's Practice = test style),

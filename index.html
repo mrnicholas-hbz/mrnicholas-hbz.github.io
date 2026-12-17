@@ -286,7 +286,7 @@ function champion(m) {
 <div class="drawer" id="drw" role="dialog" aria-modal="true" aria-label="Help"><div class="shade" id="drwShade"></div><div class="panel2" id="drwBody"></div></div>
 <canvas class="confetti" id="conf"></canvas>
 
-<script src="data.js?v=login2"></script>
+<script src="data.js?v=login3"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -777,7 +777,7 @@ function mergeState(R) {
   if (changed) save();
   return changed;
 }
-async function pullState(ms = 5000) {
+async function pullState(ms = 15000) {
   if (!TRACKER_URL || !WHO) return false;
   try {
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
