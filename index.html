@@ -94,7 +94,7 @@ nav a.on{background:rgba(255,255,255,.2)}
 footer{margin-top:60px;background:var(--dark);color:#fff;padding:26px 0;font-size:15px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 </style>
-<footer><div class="wrap"><span>Made by Mr. Ramsey for HBZ Grade 6 Math students. Students sign in with a secret code, never a name. Only class, code and lesson progress are saved, and only Mr. Ramsey can see them.</span><span>Lessons follow Reveal Math Course 1.</span></div></footer>
+<footer><div class="wrap"><span>Made by Mr. Ramsey for HBZ Grade 6 Math students. Students sign in with a student code. No names or personal details are collected. Lesson progress is used only by Mr. Ramsey to support learning.</span><span>Lessons follow Reveal Math Course 1.</span></div></footer>
 
 <style>
 /* home */
@@ -286,7 +286,7 @@ function champion(m) {
 <div class="drawer" id="drw" role="dialog" aria-modal="true" aria-label="Help"><div class="shade" id="drwShade"></div><div class="panel2" id="drwBody"></div></div>
 <canvas class="confetti" id="conf"></canvas>
 
-<script src="data.js?v=login1"></script>
+<script src="data.js?v=login2"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -788,7 +788,7 @@ async function pullState(ms = 5000) {
   } catch (e) { return false; }
 }
 
-/* ---------------- sign in: pick class, then secret code ---------------- */
+/* ---------------- sign in: pick class, then student code ---------------- */
 const normCode = v => { const m = String(v).toUpperCase().replace(/[^A-Z0-9]/g, "").match(/^([A-Z]+)(\d{2})$/); return m ? `${m[1]}-${m[2]}` : null; };
 async function fingerprint(code) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hbz-g6" + code));
@@ -799,26 +799,26 @@ function viewLogin(pick) {
   const c = CLASSES.find(x => x.id === pick);
   $("#app").innerHTML = `
   <section class="hero"><div class="wrap">
-    <div style="padding-bottom:34px"><h1>Welcome to Grade 6 Math! 👋</h1><p>Sign in with your secret code to start your math adventure, collect trophies and earn badges.</p></div>
+    <div style="padding-bottom:34px"><h1>Welcome to Grade 6 Math! 👋</h1><p>Sign in with your class and your student code to start your math adventure, collect trophies and earn badges.</p></div>
     <div class="art"><div class="bubble">Ready? Let's go!</div><img class="t" src="assets/teacher.png" alt="Cartoon of Mr. Ramsey waving"></div>
   </div></section>
   <div class="wrap"><div class="login">
     <div class="lstep"><span class="ln">1</span><h2>Pick your class</h2></div>
     <div class="classes">${CLASSES.map(x => `<button class="clsb ${x.id === pick ? "on" : ""}" data-c="${x.id}" aria-pressed="${x.id === pick}"><span class="ce">${x.emoji}</span><b>${esc(x.name)}</b><small>Grade ${x.grade}</small></button>`).join("")}</div>
-    ${c ? `<div class="lstep"><span class="ln">2</span><h2>Type your secret code</h2></div>
+    ${c ? `<div class="lstep"><span class="ln">2</span><h2>Type your student code</h2></div>
     <form id="lform" class="lform" autocomplete="off">
-      <label for="code" class="sr">Secret code</label>
+      <label for="code" class="sr">Student code</label>
       <input id="code" name="code" autocapitalize="characters" spellcheck="false" placeholder="ANIMAL-00" maxlength="14" required>
       <button class="btn" id="go">Let's go! 🚀</button>
     </form>
     <p class="hint" id="lmsg">Your code is on the card from Mr. Ramsey. It is an animal and a number.</p>` : ""}
-    <div class="privacy"><h3>🔒 Your privacy is safe</h3><ul>
-      <li>We never ask for your name. You only use your secret code.</li>
-      <li>No names are shown anywhere on this website.</li>
-      <li>We only save your class, your code and your lesson progress: quiz scores, trophies and badges.</li>
-      <li>Only Mr. Ramsey can see this information. It is never shared or sold.</li>
-      <li>Keep your code secret, just like a password! 🤫</li></ul>
-      <p class="par">For parents: codes are not linked to names on this website. Mr. Ramsey keeps the code list privately so he can follow each class's progress.</p></div>
+    <div class="privacy"><h3>🔒 About your information</h3><ul>
+      <li>This website does not ask for names, emails, phone numbers or any other personal details.</li>
+      <li>You sign in with your class and the student code from Mr. Ramsey.</li>
+      <li>Only your code and your lesson progress are saved: quiz scores, trophies and badges.</li>
+      <li>Mr. Ramsey uses your progress only to support your learning. It is not shared with anyone and nothing is made public.</li>
+      <li>Please use only your own code.</li></ul>
+      <p class="par">For parents: no personal information is collected or published on this website, and student codes are not linked to names here. If you have any questions, please contact Mr. Ramsey through the school.</p></div>
   </div></div>`;
   document.querySelectorAll(".clsb").forEach(b => b.onclick = () => { viewLogin(b.dataset.c); const i = $("#code"); if (i) i.focus(); });
   if (!c) return;
