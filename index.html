@@ -379,6 +379,11 @@ const TRACKS = [
           81,79,77,74,77,0,74,0, 77,74,70,74,70,0,67,0, 79,76,72,76,79,0,84,0, 81,0,79,0,76,0,73,0],
     ch: [[38,[62,65,69]],[34,[58,62,65]],[36,[60,64,67]],[33,[57,61,64]]] }
 ];
+const MUS_VOL = 0.5;   /* whole music volume: low enough that the sound effects stay on top */
+function musDip() {   /* get out of the way of the right / wrong sound */
+  if (!MUS.on) return;
+  try { const g = MUS.gain.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(Math.max(0.0001, g.value), t); g.linearRampToValueAtTime(MUS_VOL * 0.3, t + 0.03); g.setValueAtTime(MUS_VOL * 0.3, t + 0.45); g.linearRampToValueAtTime(MUS_VOL, t + 0.9); } catch (e) {}
+}
 const WEEK_SHIFT = [[0, 1], [2, 1.04], [-3, 0.97], [5, 1.02], [-2, 1.05], [3, 0.98]];
 function musWeek() { const d = new Date(), y = new Date(d.getFullYear(), 0, 1); return WEEK_SHIFT[Math.floor((d - y) / 6048e5) % WEEK_SHIFT.length]; }
 function musNote(f, t, len, type, vol) {
@@ -423,7 +428,7 @@ function musStart(lv) {
     if (AC.state === "suspended") AC.resume();
     if (!MUS.noise) { const b = AC.createBuffer(1, AC.sampleRate * 0.1, AC.sampleRate), d = b.getChannelData(0); for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1; MUS.noise = b; }
     const lp = AC.createBiquadFilter(), g = AC.createGain(); lp.type = "lowpass"; lp.frequency.value = 5000;
-    g.gain.setValueAtTime(0.0001, AC.currentTime); g.gain.exponentialRampToValueAtTime(1, AC.currentTime + 0.6);
+    g.gain.setValueAtTime(0.0001, AC.currentTime); g.gain.exponentialRampToValueAtTime(MUS_VOL, AC.currentTime + 0.6);
     lp.connect(g).connect(AC.destination); MUS.out = lp; MUS.gain = g;
     MUS.next = AC.currentTime + 0.1; MUS.i = 0; MUS.on = true;
     musTick(); MUS.timer = setInterval(musTick, 80);
@@ -437,17 +442,17 @@ function musStop() {
 function musicSync(inQuiz, lv = 0) {
   const b = $("#musicB"); if (!b) return;
   let pref = false; try { pref = localStorage.getItem(MUS_KEY()) === "on"; } catch (e) {}
-  MUS.inQuiz = !!inQuiz;
+  MUS.inQuiz = !!inQuiz; if (inQuiz) MUS.want = lv;   /* remember the level even while music is off */
   b.hidden = !inQuiz; b.classList.toggle("on", pref); b.setAttribute("aria-pressed", pref);
   b.textContent = pref ? "🎵 Music on" : "🎵 Music off";
   if (inQuiz && pref && !document.hidden) musStart(lv); else musStop();
 }
 document.addEventListener("click", e => {
-  if (e.target.id !== "musicB") return;
+  if (e.target.id !== "musicB") { if (e.target.closest(".opt")) musDip(); return; }
   let pref = false; try { pref = localStorage.getItem(MUS_KEY()) === "on"; localStorage.setItem(MUS_KEY(), pref ? "off" : "on"); } catch (err) {}
-  musicSync(MUS.inQuiz, MUS.lv || 0);
+  musicSync(MUS.inQuiz, MUS.want || 0);
 });
-document.addEventListener("visibilitychange", () => musicSync(MUS.inQuiz, MUS.lv || 0));
+document.addEventListener("visibilitychange", () => musicSync(MUS.inQuiz, MUS.want || 0));
 
 /* number line figure */
 function nl(lo, hi, dots, iq) {
