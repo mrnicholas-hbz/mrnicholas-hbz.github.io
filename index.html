@@ -26,6 +26,7 @@ a{color:inherit}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#guestBar{background:var(--gold);color:#2f2622;text-align:center;padding:10px 16px;font-size:16px}
 #musicB{position:fixed;right:16px;bottom:16px;z-index:50;font:600 16px/1 Lexend,sans-serif;padding:12px 18px;border-radius:999px;border:3px solid var(--tan);background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--tan);cursor:pointer}
 #musicB.on{background:var(--gold);border-color:#b8891a;color:#2f2622;box-shadow:0 4px 0 #b8891a}
 #musicB.on::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2f2622;margin-left:8px;animation:mb 0.54s ease-in-out infinite alternate}
@@ -113,6 +114,7 @@ nav a.on{background:rgba(255,255,255,.2)}
  <div class="whomenu" id="whoMenu" hidden><div class="wrap"><span>Signed in with code <b id="whoCode2"></b> · class <b id="whoCls"></b></span><button class="btn alt" id="logout">Switch student ⏏</button></div></div>
 </header>
 
+<div id="guestBar" hidden>👀 <b>Guest view.</b> All lessons are open to look around. Nothing is saved to the class tracker.</div>
 <main id="app"></main>
 <div id="toasts" aria-live="polite"></div>
 <button id="musicB" type="button" aria-pressed="false" hidden>🎵 Music off</button>
@@ -319,6 +321,7 @@ function champion(m) {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const WHO_KEY = "hbz-g6-who";
+const isGuest = () => !!(WHO && WHO.guest);   /* GUEST code: visitors see everything, nothing goes to the tracker */
 const PASS = 4;
 const PUB = LESSONS.filter(l => l.published);
 
@@ -338,7 +341,7 @@ const trophy = l => l.published && S.passed[qk(l, 2)];
 const opensOn = l => { const d = new Date(TERM_START + "T00:00:00"); d.setDate(d.getDate() + ((l.week || 1) - 1) * 7); return d; };
 const dateOpen = l => new Date() >= opensOn(l);
 const fmtDate = d => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-const lessonOpen = l => { if (!l.published) return false; const i = PUB.indexOf(l); return i === 0 || dateOpen(l) || lessonDone(PUB[i - 1]); };
+const lessonOpen = l => { if (!l.published) return false; if (isGuest()) return true; const i = PUB.indexOf(l); return i === 0 || dateOpen(l) || lessonDone(PUB[i - 1]); };
 const starTotal = () => Object.values(S.best).reduce((a, b) => a + b, 0);
 
 /* sounds */
@@ -478,10 +481,11 @@ function header(active) {
   $("#starCount").textContent = starTotal(); $("#awCount").textContent = awardCount();
   document.body.classList.toggle("out", !WHO);
   if (WHO) { $("#whoCode").textContent = WHO.code; $("#whoCode2").textContent = WHO.code; $("#whoCls").textContent = clsOf().name; }
+  $("#guestBar").hidden = !isGuest();
   $("#whoMenu").hidden = true; $("#who").setAttribute("aria-expanded", "false");
 }
 const clsOf = () => CLASSES.find(c => c.id === (WHO && WHO.cls)) || CLASSES[0];
-const nick = () => { const a = WHO ? WHO.code.split("-")[0] : ""; return a.charAt(0) + a.slice(1).toLowerCase(); };
+const nick = () => { if (isGuest()) return "Guest"; const a = WHO ? WHO.code.split("-")[0] : ""; return a.charAt(0) + a.slice(1).toLowerCase(); };
 const nextLesson = () => PUB.find(l => lessonOpen(l) && !lessonDone(l)) || PUB[PUB.length - 1];
 const lvlTag = (l, i) => `<span class="tag ${S.passed[qk(l, i)] ? "done" : ""}">${LEVELS[i].icon} ${LEVELS[i].short}${S.passed[qk(l, i)] ? " ✓" : ""}</span>`;
 const lessonPct = l => [0, 1].filter(i => S.passed[qk(l, i)]).length / 2 * 100;
@@ -497,7 +501,7 @@ function viewHome() {
   };
   $("#app").innerHTML = `
   <section class="hero"><div class="wrap">
-    <div style="padding-bottom:34px"><h1>Hello, ${esc(nick())} ${esc(WHO ? WHO.code.split("-")[1] : "")}! 👋</h1><p>Watch the video, look at the slides, then pass the quizzes to unlock the next lesson.</p>
+    <div style="padding-bottom:34px"><h1>Hello, ${esc(isGuest() ? "Guest" : nick() + " " + (WHO ? WHO.code.split("-")[1] : ""))}! 👋</h1><p>Watch the video, look at the slides, then pass the quizzes to unlock the next lesson.</p>
     <a class="btn alt" href="#lesson-${nx.id}" style="background:#fff">▶ ${allDone ? "Review" : "Start"} Lesson ${nx.id}</a></div>
     <div class="art"><div class="bubble">Let's learn some math!</div><img class="t" src="assets/teacher.png" alt="Cartoon of Mr. Ramsey waving"></div>
   </div></section>
@@ -535,6 +539,7 @@ const STEPS = ["Watch", "Slides", "Key words", "Warm-Up", "Test Ready", "Boss Le
 let L = null, step = 0, run = null, back = null;   /* run = current quiz state; back = return-to-question info */
 
 function stepOpen(i) {
+  if (isGuest()) return true;
   const reach = S.reach[L.id] || 0;
   if (i <= 2) return i <= Math.max(reach, 0) || i === 0;
   if (i === 3) return reach >= 3;
@@ -872,15 +877,15 @@ function toast(b) {
 
 /* ---------------- tracker (Mr. Ramsey's private Google Sheet) ---------------- */
 let EVQ = [], syncT = null;
-function track(ev) { if (TRACKER_URL && WHO) EVQ.push(Object.assign({ at: new Date().toISOString() }, ev)); }
-function sync() { if (!TRACKER_URL || !WHO) return; clearTimeout(syncT); syncT = setTimeout(pushNow, 1200); }
+function track(ev) { if (TRACKER_URL && WHO && !isGuest()) EVQ.push(Object.assign({ at: new Date().toISOString() }, ev)); }
+function sync() { if (!TRACKER_URL || !WHO || isGuest()) return; clearTimeout(syncT); syncT = setTimeout(pushNow, 1200); }
 function summary() {
   const lessons = {};
   PUB.forEach(l => { const a = [0, 1, 2].filter(i => S.passed[qk(l, i)]).map(i => AWARDS[i].e).join(""); if (a) lessons[l.id] = a; });
   return { lessons, done: PUB.filter(lessonDone).length, awards: awardCount(), stars: starTotal(), badges: Object.keys(S.badges).length };
 }
 function pushNow() {
-  if (!TRACKER_URL || !WHO) return;
+  if (!TRACKER_URL || !WHO || isGuest()) return;
   const body = JSON.stringify({ cls: WHO.cls, code: WHO.code, state: S, sum: summary(), ev: EVQ.splice(0) });
   try { fetch(TRACKER_URL, { method: "POST", mode: "no-cors", keepalive: body.length < 60000, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {}); } catch (e) {}
 }
@@ -902,7 +907,7 @@ function mergeState(R) {
   return changed;
 }
 async function pullState(ms = 15000) {
-  if (!TRACKER_URL || !WHO) return false;
+  if (!TRACKER_URL || !WHO || isGuest()) return false;
   try {
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
     const r = await fetch(`${TRACKER_URL}?cls=${encodeURIComponent(WHO.cls)}&code=${encodeURIComponent(WHO.code)}`, { signal: ctl.signal });
@@ -956,7 +961,12 @@ function viewLogin(pick) {
   $("#chg").onclick = () => { viewLogin(null); $("#login").scrollIntoView(); };
   $("#lform").onsubmit = async e => {
     e.preventDefault();
-    const code = normCode($("#code").value), msg = $("#lmsg"), go = $("#go");
+    const raw = String($("#code").value).toUpperCase().replace(/[^A-Z]/g, ""), msg = $("#lmsg"), go = $("#go");
+    if (raw === "GUEST") {
+      WHO = { cls: c.id, code: "GUEST", guest: true }; try { localStorage.setItem(WHO_KEY, JSON.stringify(WHO)); localStorage.removeItem(KEY()); } catch (err) {}
+      loadState(); snd("fanfare"); confetti(); location.hash = "#home"; route(); return;
+    }
+    const code = normCode($("#code").value);
     const ok = code && c.codes.includes(await fingerprint(code));
     if (!ok) { msg.className = "hint bad"; msg.textContent = "This code is not right. Look at your card and try again."; $("#lform").classList.remove("shake"); void $("#lform").offsetWidth; $("#lform").classList.add("shake"); beep("wrong"); return; }
     go.disabled = true; go.textContent = "Logging in…";
